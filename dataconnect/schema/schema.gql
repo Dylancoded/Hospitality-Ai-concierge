@@ -1,0 +1,40 @@
+type User @table {
+  name: String!
+  email: String!
+  role: String!
+  phoneNumber: String
+  profileImageUrl: String
+}
+
+type Property @table {
+  host: User!
+  title: String!
+  description: String!
+  pricePerNight: Float!
+  location: String!
+  maxGuests: Int
+  imageUrl: String
+}
+
+type Booking @table {
+  guest: User!
+  property: Property!
+  checkInDate: Date!
+  checkOutDate: Date!
+  totalPrice: Float!
+  status: String!
+}
+
+type Review @table {
+  booking: Booking!
+  guest: User!
+  property: Property!
+  rating: Int!
+  comment: String
+}
+
+type Availability @table {
+  property: Property!
+  date: Date!
+  isAvailable: Boolean!
+}

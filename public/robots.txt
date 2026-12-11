@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://btdhospitality.co.ke/sitemap.xml

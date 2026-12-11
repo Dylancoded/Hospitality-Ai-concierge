@@ -1,0 +1,23 @@
+mutation SeedDatabase @transaction {
+  user_insertMany(data: [
+    { id: "00000000-0000-0000-0000-000000000001", name: "Alice Host", email: "alice@example.com", role: "host" },
+    { id: "00000000-0000-0000-0000-000000000002", name: "Bob Guest", email: "bob@example.com", role: "guest" },
+    { id: "00000000-0000-0000-0000-000000000003", name: "Charlie Guest", email: "charlie@example.com", role: "guest" }
+  ])
+  property_insertMany(data: [
+    { id: "10000000-0000-0000-0000-000000000001", hostId: "00000000-0000-0000-0000-000000000001", title: "Sunny Villa", description: "Beautiful place", pricePerNight: 150.0, location: "Beach", maxGuests: 4 },
+    { id: "10000000-0000-0000-0000-000000000002", hostId: "00000000-0000-0000-0000-000000000001", title: "Mountain Cabin", description: "Cozy stay", pricePerNight: 200.0, location: "Mountain", maxGuests: 2 }
+  ])
+  booking_insertMany(data: [
+    { id: "20000000-0000-0000-0000-000000000001", guestId: "00000000-0000-0000-0000-000000000002", propertyId: "10000000-0000-0000-0000-000000000001", checkInDate: "2023-12-01", checkOutDate: "2023-12-05", totalPrice: 600.0, status: "confirmed" },
+    { id: "20000000-0000-0000-0000-000000000002", guestId: "00000000-0000-0000-0000-000000000003", propertyId: "10000000-0000-0000-0000-000000000002", checkInDate: "2023-12-10", checkOutDate: "2023-12-12", totalPrice: 400.0, status: "pending" }
+  ])
+  review_insertMany(data: [
+    { id: "30000000-0000-0000-0000-000000000001", bookingId: "20000000-0000-0000-0000-000000000001", guestId: "00000000-0000-0000-0000-000000000002", propertyId: "10000000-0000-0000-0000-000000000001", rating: 5, comment: "Great stay!" },
+    { id: "30000000-0000-0000-0000-000000000002", bookingId: "20000000-0000-0000-0000-000000000002", guestId: "00000000-0000-0000-0000-000000000003", propertyId: "10000000-0000-0000-0000-000000000002", rating: 4, comment: "Very cozy." }
+  ])
+  availability_insertMany(data: [
+    { id: "40000000-0000-0000-0000-000000000001", propertyId: "10000000-0000-0000-0000-000000000001", date: "2023-12-01", isAvailable: false },
+    { id: "40000000-0000-0000-0000-000000000002", propertyId: "10000000-0000-0000-0000-000000000002", date: "2023-12-10", isAvailable: false }
+  ])
+}

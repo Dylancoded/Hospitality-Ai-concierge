@@ -1,0 +1,126 @@
+- [x] Upgrade the BTD website for a secure AI concierge backend and Firebase integration.
+- [x] Add the AI Travel Concierge page, navigation entry points, and guided visitor conversation flow.
+- [x] Define Firebase collections and access rules for concierge enquiries and team request statuses.
+- [x] Implement quote-request capture, customer confirmation, and internal request management.
+- [x] Verify mobile behaviour, form validation, and the concierge-to-team handover workflow against the live Firebase project without retaining test data.
+- [x] Run an end-to-end validation of the public submit mutation, admin request list, and status-update mutation against Firestore with automatic cleanup.
+- [x] Add authenticated customer account page with owned request tracking and quotation visibility.
+- [x] Add account navigation, sign-in/out states, and customer-facing empty/loading/error states.
+- [x] Add smooth concierge loading animation and clear post-submission success confirmation.
+- [x] Rename the primary “Talk to AI Concierge” CTA to “Talk to Us” across the website.
+- [x] Add tests and verify account ownership, responsive layouts, concierge feedback, and CTA copy.
+- [x] Save and publish the account and concierge enhancements.
+- [x] Add account-scoped customer profile storage and editing.
+- [x] Add saved traveller details with create, edit, and delete controls.
+- [x] Reuse saved traveller details in the concierge quote handover without exposing another customer’s data.
+- [x] Add validation and automated coverage for profile and traveller ownership.
+- [x] Verify responsive account states and publish the saved-details update.
+- [x] Verify the updated account and concierge flows at a mobile viewport after the saved profile and traveller changes.
+- [x] Save and publish a new checkpoint containing the customer profile and saved traveller implementation.
+- [x] Replace the shared header logo with the supplied BTD logo asset.
+- [x] Update footer, floating concierge, and other relevant brand-mark placements with the supplied logo where appropriate.
+- [x] Verify logo legibility, cropping, alt text, and responsive fit at desktop and mobile sizes.
+- [x] Save and publish the supplied-logo update.
+- [x] Remove the Concierge item from desktop and mobile navigation.
+- [x] Remove the Concierge link from the footer while preserving Talk to Us and floating-chat access.
+- [x] Remove visitor-facing “AI” wording before Concierge terminology across the page and shared labels.
+- [x] Verify CTA-only routing, responsive navigation, copy consistency, and publish the update.
+- [x] Save and publish a new checkpoint containing the CTA-only Concierge access and terminology cleanup.
+- [x] Add a customer-scoped conversation history query for previous Concierge requests.
+- [x] Add expandable conversation history cards to the customer profile with request context and timestamps.
+- [x] Verify ownership isolation, loading/empty/error states, and responsive layout for the history feature.
+- [x] Save and publish a new checkpoint containing the conversation history and CTA-only Concierge access update.
+- [x] Remove Contact from desktop and mobile navigation.
+- [x] Route the Plan with BTD navigation CTA to the Contact page.
+- [x] Add responsive Login / Register navigation CTA using the existing authentication flow.
+- [x] Verify navigation routes, authentication states, and responsive layout.
+- [x] Save and publish the Contact and Login / Register navigation update.
+- [x] Add a compact initials-based avatar beside My account for signed-in visitors.
+- [x] Add accessible avatar labeling and matching desktop/mobile navigation styling.
+- [x] Test signed-out and signed-in navigation states and verify responsive fit.
+- [x] Save and publish the profile avatar update.
+- [x] Inspect Mindtrip.ai’s official API, webhook, connector, and embedding options.
+- [x] Inspect the current project connector configuration and determine the required secure integration boundary.
+- [x] Integrate Mindtrip request management only through an authorized server-side path, or document the Firebase fallback if no supported API exists.
+- [x] Test privacy, ownership, and failure handling for the approved Firebase fallback.
+- [x] Save and publish the Firebase + Mindtrip handoff update.
+- [x] Add a configurable Mindtrip Business handoff destination with a safe BTD fallback when no destination is configured.
+- [x] Add a customer-facing Mindtrip handoff entry after the BTD brief is prepared without sending private customer fields to an undocumented endpoint.
+- [x] Preserve Firebase as the request source of truth and document the handoff boundary.
+- [x] Test fallback behavior, privacy boundary, responsive UI, and production readiness.
+- [x] Save and publish the Firebase + Mindtrip handoff update.
+- [x] Inventory every database-backed feature and identify its current persistence provider.
+- [x] Audit Firebase, platform database, authentication, ownership, and production secret flows.
+- [x] Check commercial-launch readiness and identify missing credentials, policies, domains, and operational decisions.
+- [x] Report the database audit and request only the requirements needed for today’s commercial launch.
+- [x] Route all quotation notifications to info@btdhospitality.co.ke.
+- [x] Route product-specific recommendation notifications to tours@btdhospitality.co.ke, caterers@btdhospitality.co.ke, events@btdhospitality.co.ke, or cons@btdhospitality.co.ke according to product.
+- [x] Inspect whether the current notification service can deliver to arbitrary BTD email recipients and request an email provider credential if required.
+- [x] Test routing and failure handling before commercial launch.
+- [x] Configure cPanel SMTP delivery for the BTD mailbox service.
+- [x] Route quotations to info@btdhospitality.co.ke and product recommendations to the confirmed department mailboxes.
+- [x] Add failure-safe behavior that preserves Firebase requests if SMTP delivery fails.
+- [x] Test live SMTP routing and publish the commercial email notification update once port 465 is reachable.
+- [x] Confirm and validate cPanel SMTP port 465 with implicit SSL/TLS using the secure mailbox configuration.
+- [x] Add Consulting as a sixth Concierge service option in the shared intake model and customer-facing selector.
+- [x] Route Consulting recommendations to cons@btdhospitality.co.ke when email delivery is available, while preserving Firebase request storage.
+- [x] Update Consulting labels, dashboard display, and validation coverage.
+- [x] Verify all six service options and responsive validation.
+- [x] Save and publish the Consulting update; department email routing remains separately blocked by cPanel SMTP reachability.
+- [x] Reproduce the customer Login / Register error after credential submission; superseded by the direct Firebase migration.
+- [x] Trace and fix the OAuth callback, session-cookie, or environment configuration cause; replaced by direct Firebase token verification.
+- [x] Add regression coverage for create-account and returning-login completion through the direct Firebase flow.
+- [x] Verify authenticated navigation and customer account access, then publish the authentication fix through the direct Firebase flow.
+- [x] Audit the current Manus OAuth and Firebase Auth prerequisites for a direct customer login migration.
+- [x] Decide how existing Manus customer identities map to Firebase Auth accounts and preserve Firestore ownership; no existing profiles were present, so new Firebase uid ownership is used.
+- [x] Add Firebase Email/Password sign-up, sign-in, reset, and server-side token verification.
+- [x] Update protected customer flows, tests, recovery states, and production configuration before publishing the migration.
+- [x] Confirm the Firebase Web App configuration and enable Email/Password sign-in for btd-experts.
+- [x] Replace Manus OAuth customer login with Firebase sign-up, sign-in, password reset, and sign-out.
+- [x] Verify Firebase ID tokens server-side and preserve account-scoped profile, traveller, request, quotation, and conversation access.
+- [x] Add auth regression tests, recovery states, responsive verification, and publish the full Firebase Auth replacement.
+- [x] Wire the visible customer sign-out control to the Firebase signOut path and verify the signed-in UI can fully sign out.
+- [x] Add regression coverage for register/sign-in, account-scoped access, sign-out, and blocked protected access after sign-out.
+- [x] Add an auth-flow regression suite covering Firebase register, sign-in, password reset, account-scoped data access, visible sign-out, and blocked protected access after sign-out.
+- [x] Verify the Login, Register, Reset, signed-in Account, and logout flows at desktop and mobile viewports, and record the verification.
+- [x] Save and publish a new checkpoint for the full Firebase Auth replacement after the missing verification and tests pass.
+- [x] Re-test live cPanel SMTP connectivity and authentication after the mail-routing-table update.
+- [x] Verify all BTD recipient mappings through the configured transport without sending customer-facing test content.
+- [x] Publish the operational email update only if live SMTP validation succeeds, otherwise retain the cPanel blocker.
+- [x] Run an explicitly authorized live SMTP send-path verification using a safe internal BTD mailbox destination, without sending customer-facing content.
+- [x] Save and publish a post-retest checkpoint that records successful live SMTP validation and removes the obsolete cPanel connectivity blocker.
+- [x] Audit the existing team dashboard, Firebase collections, direct Firebase Auth roles, and cPanel mailbox capabilities.
+- [x] Define manager and staff roles with least-privilege access to departments, customer records, quotations, and email actions.
+- [ ] Add a protected staff sign-in and operations shell linked from the BTD website without exposing it to ordinary customer accounts.
+- [ ] Build a manager overview with request pipeline metrics, assigned work, recent activity, and department workload.
+- [ ] Build staff request management with search, filters, assignment, status updates, internal notes, quotation preparation, and customer history.
+- [ ] Add manager-only team administration for inviting staff, assigning roles and departments, enabling or disabling access, and reviewing access state.
+- [ ] Add secure departmental mailbox viewing, composing, replying, and delivery status without requiring cPanel access.
+- [x] Persist staff activity and email audit events in Firebase with server-side authorization and no credential exposure.
+- [ ] Add automated authorization, data-isolation, email, and workflow regression tests.
+- [ ] Verify responsive desktop and mobile staff workflows and publish the completed operations platform.
+- [x] Replace the shared website logo with the supplied orange-and-purple BTD mark using deployment-safe asset hosting.
+- [x] Rename visible shared branding, browser metadata, and accessible labels to BTD Hospitality Experiences.
+- [x] Verify the updated branding across header, footer, login, customer, Concierge, and staff-facing layouts at desktop and mobile sizes.
+- [x] Run tests and production build, then publish the branding update before resuming the staff operations platform.
+- [x] Add a site-wide BTD WhatsApp contact service linked to +254 717 968 515 without replacing the existing Concierge access.
+- [x] Add safe pre-filled BTD enquiry messages and accessible WhatsApp labels to shared customer contact actions.
+- [x] Verify WhatsApp links and responsive placement on Home, Contact, Concierge, and mobile navigation states.
+- [x] Run tests and production build, then publish the WhatsApp service update.
+- [x] Document the existing Firebase Authentication, Firestore, Admin SDK, and server integration baseline for BTD.
+- [x] Define the Firebase collections, operational fields, role model, department permissions, security rules, and composite indexes for the staff platform.
+- [x] Implement Firebase-backed manager and staff access with secure team provisioning and department scoping.
+- [ ] Build the Firebase management dashboard for requests, assignments, notes, quotations, customers, metrics, and activity.
+- [x] Add server-controlled operational email actions with Firebase delivery and audit records.
+- [ ] Add Firestore security rules, index definitions, authorization tests, workflow tests, and responsive verification.
+- [x] Write and attach a complete Firebase Console setup and manager onboarding guide for BTD.
+- [ ] Publish the completed Firebase backend management environment and staff platform.
+- [x] Verify the current Firebase SDKs and btd-experts project configuration before scaffolding Cloud Functions.
+- [x] Initialize a TypeScript Firebase Cloud Functions workspace with emulator-ready project configuration for btd-experts.
+- [x] Implement authenticated Firestore APIs for creating, reading, assigning, updating, and processing customer briefs and orders.
+- [x] Implement authenticated Concierge chat APIs with validated conversation payloads and persisted Firestore history.
+- [x] Add role and ownership authorization, idempotent order transitions, audit records, and failure-safe email handoff logic.
+- [x] Add Functions unit tests, build checks, Firestore rules, and required index definitions.
+- [x] Connect the existing website backend to the Functions API or document a controlled migration boundary that avoids duplicate systems of record.
+- [x] Write Firebase Functions deployment, environment, emulator, and operations guidance for the btd-experts project.
+- [ ] Deploy the Firebase Functions, Firestore rules, and indexes to btd-experts after Blaze billing, Firebase CLI authorization, the first manager email, and the approved Concierge model endpoint/secrets are confirmed.

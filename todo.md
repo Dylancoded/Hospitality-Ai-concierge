@@ -1,0 +1,7 @@
+- [x] Replace the current navigation with Home, Tours, Events, Caterers, Hospitality Consulting, About BTD, and Contact.
+- [x] Reframe the homepage as a concise gateway to BTD’s four specialist business lines.
+- [x] Create a dedicated Tours page covering destinations, packages, activities, accommodation, transport, customised tours, and booking.
+- [x] Create a dedicated Events page covering weddings, corporate functions, conferences, parties, team building, event management, and quote requests.
+- [x] Create a dedicated Caterers page covering menus, wedding catering, corporate and conference catering, private events, outdoor catering, and quote requests.
+- [x] Expand Hospitality Consulting to cover setup, operations, technology/PMS, training, SOPs, sales and marketing, revenue, audits, management, and consultations.
+- [x] Add About BTD and Contact routes, then verify desktop and mobile navigation.

@@ -1,0 +1,99 @@
+mutation CreateUser($name: String!, $email: String!, $role: String!) @auth(level: USER) {
+  user_insert(data: { id_expr: "auth.uid", name: $name, email: $email, role: $role })
+}
+
+mutation UpdateUser($name: String) @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { name: $name })
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) { name email role }
+}
+
+query ListUsers @auth(level: PUBLIC, insecureReason: "Public list of users") {
+  users { name role }
+}
+
+mutation CreateProperty($title: String!, $description: String!, $price: Float!, $location: String!) @auth(level: USER) {
+  property_insert(data: { host: { id_expr: "auth.uid" }, title: $title, description: $description, pricePerNight: $price, location: $location })
+}
+
+mutation UpdateProperty($id: UUID!, $title: String) @auth(level: USER) {
+  property_update(key: { id: $id }, data: { title: $title })
+}
+
+mutation DeleteProperty($id: UUID!) @auth(level: USER) {
+  property_delete(key: { id: $id })
+}
+
+query GetProperty($id: UUID!) @auth(level: PUBLIC, insecureReason: "Public property view") {
+  property(id: $id) { title description pricePerNight }
+}
+
+query ListProperties @auth(level: PUBLIC, insecureReason: "Public search") {
+  properties { title pricePerNight }
+}
+
+mutation CreateBooking($propertyId: UUID!, $checkIn: Date!, $checkOut: Date!, $total: Float!) @auth(level: USER) {
+  booking_insert(data: { guest: { id_expr: "auth.uid" }, property: { id: $propertyId }, checkInDate: $checkIn, checkOutDate: $checkOut, totalPrice: $total, status: "PENDING" })
+}
+
+mutation UpdateBooking($id: UUID!, $status: String!) @auth(level: USER) {
+  booking_update(key: { id: $id }, data: { status: $status })
+}
+
+mutation DeleteBooking($id: UUID!) @auth(level: USER) {
+  booking_delete(key: { id: $id })
+}
+
+query GetBooking($id: UUID!) @auth(level: USER) {
+  booking(id: $id) { checkInDate status }
+}
+
+query ListMyBookings @auth(level: USER) {
+  bookings(where: { guest: { id: { eq_expr: "auth.uid" } } }) { id property { title } status }
+}
+
+mutation CreateReview($bookingId: UUID!, $propertyId: UUID!, $rating: Int!, $comment: String) @auth(level: USER) {
+  review_insert(data: { guest: { id_expr: "auth.uid" }, booking: { id: $bookingId }, property: { id: $propertyId }, rating: $rating, comment: $comment })
+}
+
+mutation UpdateReview($id: UUID!, $rating: Int) @auth(level: USER) {
+  review_update(key: { id: $id }, data: { rating: $rating })
+}
+
+mutation DeleteReview($id: UUID!) @auth(level: USER) {
+  review_delete(key: { id: $id })
+}
+
+query GetReview($id: UUID!) @auth(level: PUBLIC, insecureReason: "Public reviews") {
+  review(id: $id) { rating comment }
+}
+
+query ListPropertyReviews($propertyId: UUID!) @auth(level: PUBLIC, insecureReason: "Public reviews") {
+  reviews(where: { property: { id: { eq: $propertyId } } }) { rating comment }
+}
+
+mutation CreateAvailability($propertyId: UUID!, $date: Date!) @auth(level: USER) {
+  availability_insert(data: { property: { id: $propertyId }, date: $date, isAvailable: true })
+}
+
+mutation UpdateAvailability($id: UUID!, $isAvailable: Boolean!) @auth(level: USER) {
+  availability_update(key: { id: $id }, data: { isAvailable: $isAvailable })
+}
+
+mutation DeleteAvailability($id: UUID!) @auth(level: USER) {
+  availability_delete(key: { id: $id })
+}
+
+query GetAvailability($id: UUID!) @auth(level: PUBLIC, insecureReason: "Public availability") {
+  availability(id: $id) { date isAvailable }
+}
+
+query ListPropertyAvailability($propertyId: UUID!) @auth(level: PUBLIC, insecureReason: "Public availability") {
+  availabilities(where: { property: { id: { eq: $propertyId } } }) { date isAvailable }
+}

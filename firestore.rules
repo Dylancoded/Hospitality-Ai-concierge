@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validBrief(data) {
+      return data.keys().hasAll(["userId", "isGuest", "liveBrief", "intake", "additionalComments", "submittedAt"])
+        && data.keys().hasOnly(["userId", "isGuest", "liveBrief", "intake", "additionalComments", "submittedAt"])
+        && ((request.auth == null && data.userId == null && data.isGuest == true)
+          || (request.auth != null && data.userId == request.auth.uid && data.isGuest == false))
+        && data.liveBrief is map
+        && data.liveBrief.keys().hasAll(["serviceType", "destination", "dates", "pax", "budget", "transportation", "activities", "customerName", "email", "phone"])
+        && data.liveBrief.keys().hasOnly(["serviceType", "destination", "dates", "pax", "budget", "transportation", "activities", "customerName", "email", "phone"])
+        && data.liveBrief.serviceType in ["travel", "conference", "event", "accommodation", "transport", "consulting", "catering"]
+        && data.liveBrief.destination is string && data.liveBrief.destination.size() <= 500
+        && data.liveBrief.dates is string && data.liveBrief.dates.size() <= 500
+        && data.liveBrief.pax is string && data.liveBrief.pax.size() <= 500
+        && data.liveBrief.budget is string && data.liveBrief.budget.size() <= 500
+        && data.liveBrief.transportation is string && data.liveBrief.transportation.size() <= 500
+        && data.liveBrief.activities is string && data.liveBrief.activities.size() <= 1000
+        && data.liveBrief.customerName is string && data.liveBrief.customerName.size() >= 2 && data.liveBrief.customerName.size() <= 120
+        && data.liveBrief.email is string && data.liveBrief.email.size() <= 320 && data.liveBrief.email.matches("^[^@]+@[^@]+\\.[^@]+$")
+        && data.liveBrief.phone is string && data.liveBrief.phone.size() >= 6 && data.liveBrief.phone.size() <= 50
+        && data.intake is map
+        && data.intake.keys().hasAll(["serviceType", "destination", "travelDates", "groupDetails", "budget", "accommodation", "activities", "transport", "venueRequirements", "specialRequirements", "readyForQuote"])
+        && data.intake.keys().hasOnly(["serviceType", "destination", "travelDates", "groupDetails", "budget", "accommodation", "activities", "transport", "venueRequirements", "specialRequirements", "readyForQuote"])
+        && data.intake.serviceType == data.liveBrief.serviceType
+        && data.intake.destination is string && data.intake.destination.size() <= 500
+        && data.intake.travelDates is string && data.intake.travelDates.size() <= 500
+        && data.intake.groupDetails is string && data.intake.groupDetails.size() <= 500
+        && data.intake.budget is string && data.intake.budget.size() <= 500
+        && data.intake.accommodation is string && data.intake.accommodation.size() <= 1000
+        && data.intake.activities is string && data.intake.activities.size() <= 1000
+        && data.intake.transport is string && data.intake.transport.size() <= 1000
+        && data.intake.venueRequirements is string && data.intake.venueRequirements.size() <= 1000
+        && data.intake.specialRequirements is string && data.intake.specialRequirements.size() <= 2000
+        && data.intake.readyForQuote is bool
+        && data.additionalComments is string && data.additionalComments.size() <= 2000
+        && data.submittedAt is timestamp;
+    }
+
+    function isBriefOwner() {
+      return request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    match /briefs/{briefId} {
+      allow create: if validBrief(request.resource.data);
+      allow read, delete: if isBriefOwner();
+      allow update: if isBriefOwner() && validBrief(request.resource.data);
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

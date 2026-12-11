@@ -1,0 +1,15 @@
+import { processEmailDispatch } from "./email.js";
+export declare const createBrief: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const getMyBriefs: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const listBriefs: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const updateBrief: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const createOrderFromBrief: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const getMyOrders: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const listOrders: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const updateOrder: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const claimManagerAccess: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const getStaffContext: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const listStaffProfiles: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const upsertStaffProfile: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const aiconcierge: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+export { processEmailDispatch };
